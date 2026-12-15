@@ -6,9 +6,12 @@ SpeakMind is a speaking practice app for Windows and the web. Pick an idea, read
 
 **The interface is in Simplified Chinese.** The library includes Chinese and English materials, and you can practice in English. You don't need an account, an AI provider, or even a microphone to complete a session.
 
-**[Download for Windows](https://github.com/Ouillon-Works/SpeakMind/releases/tag/v2.0.0-beta.1)** · [Build from source](#build-from-source)
+**[Open the web app](https://ouillon-works.github.io/SpeakMind/)** · **[Download for Windows](https://github.com/Ouillon-Works/SpeakMind/releases/tag/v2.0.0-beta.1)** · [Build from source](#build-from-source)
 
-Public beta `2.0.0-beta.1` ships with library `v1.1.0`. On Windows x64, download `SpeakMind-2.0.0-beta.1-windows-x64.zip` from the release page, extract the archive, and open `SpeakMind.exe`. The WebView2 runtime is required. This build is unsigned; a SHA-256 checksum file accompanies the download.
+Public beta `2.0.0-beta.1` ships with library `v1.1.0`.
+
+- **Phone, tablet or computer:** Open the web app online and let it finish caching. Use “Add to Home Screen” or “Install app” if your browser offers it. To test offline use, reload once online, then reopen without a connection.
+- **Windows x64:** Download `SpeakMind-2.0.0-beta.1-windows-x64.zip` from the release page, extract the archive, and open `SpeakMind.exe`. The WebView2 runtime is required. This build is unsigned; a SHA-256 checksum file accompanies the download.
 
 ![SpeakMind home with a daily concept, practice spaces, and recent practice history](docs/images/home.png)
 

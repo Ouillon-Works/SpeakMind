@@ -60,14 +60,27 @@ def smoke(playwright, base):
 
     page.goto(base)
     page.wait_for_selector('#skip')
+    if (ROOT / 'dist/sw.js').exists():
+        # Wait for the real worker state, not just a pending registration promise.
+        scope = page.evaluate("""() => Promise.race([
+            navigator.serviceWorker.ready.then(async registration => {
+                const worker = registration.active;
+                if (worker.state !== 'activated') {
+                    await new Promise(resolve => worker.addEventListener('statechange', () => {
+                        if (worker.state === 'activated') resolve();
+                    }));
+                }
+                return registration.scope;
+            }),
+            new Promise((_, reject) => setTimeout(() => reject(Error('Worker not active')), 20000)),
+        ])""")
+        assert scope == base
     if '--pages' in sys.argv:
         assert page.locator('link[rel=manifest]').evaluate('e => e.href') == base + 'manifest.webmanifest'
         manifest = json.loads((ROOT / 'dist/manifest.webmanifest').read_text(encoding='utf-8'))
         assert manifest['start_url'] in ('./', '/SpeakMind/')
         assert manifest['scope'] in ('./', '/SpeakMind/')
         assert all(icon['src'].startswith(('icons/', './icons/', '/SpeakMind/icons/')) for icon in manifest['icons'])
-        page.wait_for_function('async () => Boolean((await navigator.serviceWorker.getRegistration())?.active)', timeout=15000)
-        assert page.evaluate('async () => (await navigator.serviceWorker.ready).scope') == base
     shot('setup')
     page.click('[data-space=logic]')
     page.click('#next')
@@ -84,13 +97,15 @@ def smoke(playwright, base):
     page.wait_for_selector('.daily')
     page.wait_for_selector('#toast', state='hidden')
     assert page.locator('.space-card').count() == 6
-    assert page.locator('.brand img').first.evaluate('e => e.complete && e.naturalWidth > 0')
+    page.wait_for_function("document.querySelector('.brand img')?.naturalWidth > 0")
     shot('home')
     page.set_viewport_size({'width': 390, 'height': 850})
     shot('mobile', True)
     page.set_viewport_size({'width': 1440, 'height': 960})
     if (ROOT / 'dist/sw.js').exists():
-        page.wait_for_function('async () => Boolean((await navigator.serviceWorker.getRegistration())?.active)', timeout=10000)
+        page.reload()
+        page.wait_for_selector('.daily')
+        assert page.evaluate('Boolean(navigator.serviceWorker.controller)')
         ctx.set_offline(True)
         page.reload()
         page.wait_for_selector('.daily')

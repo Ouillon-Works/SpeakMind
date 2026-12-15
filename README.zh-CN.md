@@ -8,9 +8,12 @@
 
 Windows 桌面版和网页版共用一套练习内容。界面为简体中文，可选中文配英文术语、中英混合或英文材料。**不用注册，不必接入 AI，没有麦克风也能用文字练习。**
 
-**[下载 Windows 免安装版](https://github.com/Ouillon-Works/SpeakMind/releases/tag/v2.0.0-beta.1)** · [从源码运行](#从源码运行)
+**[打开网页版](https://ouillon-works.github.io/SpeakMind/)** · **[下载 Windows 免安装版](https://github.com/Ouillon-Works/SpeakMind/releases/tag/v2.0.0-beta.1)** · [从源码运行](#从源码运行)
 
-公开测试版 `2.0.0-beta.1`，内置知识库 `v1.1.0`。Windows x64 用户请下载发布页里的 `SpeakMind-2.0.0-beta.1-windows-x64.zip`，解压后双击 `SpeakMind.exe`。电脑需要 WebView2 运行时。本次构建未做代码签名，发布页附有 SHA-256 校验文件。
+公开测试版 `2.0.0-beta.1`，内置知识库 `v1.1.0`。
+
+- **手机、平板或电脑浏览器**：首次打开请保持联网，等页面和练习材料缓存完成。在支持的浏览器里选择「添加到主屏幕」或「安装应用」。如果要确认能否离线使用，先在线刷新一次，再断网重开。
+- **Windows x64**：请下载发布页里的 `SpeakMind-2.0.0-beta.1-windows-x64.zip`，解压后双击 `SpeakMind.exe`。电脑需要 WebView2 运行时。本次构建未做代码签名，发布页附有 SHA-256 校验文件。
 
 ![言知首页：今日一题、六个训练空间和练习足迹](docs/images/home.png)
 
