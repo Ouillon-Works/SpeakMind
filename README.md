@@ -8,6 +8,11 @@ SpeakMind is a speaking practice app for Windows and the web. Pick an idea, read
 
 **[Open the web app](https://ouillon-works.github.io/SpeakMind/)** · **[Download for Windows](https://github.com/Ouillon-Works/SpeakMind/releases/tag/v2.0.0-beta.1)** · [Build from source](#build-from-source)
 
+<p align="center">
+  <a href="https://ouillon-works.github.io/SpeakMind/"><img src="docs/images/speakmind-qr.png" alt="SpeakMind web app QR code" width="185"></a><br>
+  <sub>Scan to open SpeakMind on your phone or tablet.</sub>
+</p>
+
 Public beta `2.0.0-beta.1` ships with library `v1.1.0`.
 
 - **Phone, tablet or computer:** Open the web app online and let it finish caching. Use “Add to Home Screen” or “Install app” if your browser offers it. To test offline use, reload once online, then reopen without a connection.

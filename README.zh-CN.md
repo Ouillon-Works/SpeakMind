@@ -10,6 +10,11 @@ Windows 桌面版和网页版共用一套练习内容。界面为简体中文，
 
 **[打开网页版](https://ouillon-works.github.io/SpeakMind/)** · **[下载 Windows 免安装版](https://github.com/Ouillon-Works/SpeakMind/releases/tag/v2.0.0-beta.1)** · [从源码运行](#从源码运行)
 
+<p align="center">
+  <a href="https://ouillon-works.github.io/SpeakMind/"><img src="docs/images/speakmind-qr.png" alt="言知网页版二维码" width="185"></a><br>
+  <sub>用手机或平板扫码，直接打开言知。</sub>
+</p>
+
 公开测试版 `2.0.0-beta.1`，内置知识库 `v1.1.0`。
 
 - **手机、平板或电脑浏览器**：首次打开请保持联网，等页面和练习材料缓存完成。在支持的浏览器里选择「添加到主屏幕」或「安装应用」。如果要确认能否离线使用，先在线刷新一次，再断网重开。
