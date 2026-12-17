@@ -1,7 +1,7 @@
 """Local integration check after `npm run build`. Requires Python Playwright + Microsoft Edge.
 No account, real microphone, API credentials or external server are used.
 Use --pages after `npm run build:pages` to verify project subpath hosting.
-Run with --screenshots to refresh README images using an isolated browser context.
+Run with --screenshots to refresh README images or --preview-guide for local onboarding previews.
 """
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -14,6 +14,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / 'docs' / 'images'
+PREVIEWS = ROOT / '.preview' / 'intro'
 
 
 class Static(SimpleHTTPRequestHandler):
@@ -44,6 +45,11 @@ def smoke(playwright, base):
         if '--screenshots' in sys.argv:
             IMAGES.mkdir(exist_ok=True, parents=True)
             page.screenshot(path=IMAGES / f'{name}.png', full_page=full, animations='disabled')
+
+    def preview(name):
+        if '--preview-guide' in sys.argv:
+            PREVIEWS.mkdir(exist_ok=True, parents=True)
+            page.screenshot(path=PREVIEWS / f'{name}.png', full_page=True, animations='disabled')
 
     def route(hash_name, selector):
         page.goto(base + '#/' + hash_name)
@@ -81,8 +87,34 @@ def smoke(playwright, base):
         assert manifest['start_url'] in ('./', '/SpeakMind/')
         assert manifest['scope'] in ('./', '/SpeakMind/')
         assert all(icon['src'].startswith(('icons/', './icons/', '/SpeakMind/icons/')) for icon in manifest['icons'])
+    assert '好好生活' in page.inner_text('h1') and 'Ouillon Works' in page.inner_text('main')
+    for width in (320, 390, 768, 1024, 1440):
+        page.set_viewport_size({'width': width, 'height': 850})
+        no_overflow()
+        assert page.locator('#show-guide').bounding_box()['y'] < 800
+        assert page.locator('h1 span').evaluate('el => el.getClientRects().length === 1'), width
+        preview(f'vision-{width}')
+    page.click('#show-guide')
+    assert '5 分钟' in page.inner_text('.guide-steps')
+    assert '3 分钟' in page.inner_text('.guide-steps')
+    assert '4 分钟' in page.inner_text('.guide-steps')
+    for width in (320, 390, 768, 1024, 1440):
+        page.set_viewport_size({'width': width, 'height': 850})
+        no_overflow()
+        preview(f'guide-{width}')
+    for who, text in [('research', '验证'), ('work', '建议'), ('general', '绿纸')]:
+        page.click(f'[data-listener={who}]')
+        assert text in page.inner_text('#example')
+        assert page.locator('[data-listener][aria-pressed=true]').count() == 1
+    assert page.evaluate('localStorage.getItem("sm.prefs")') is None
+    page.click('#back-vision')
+    page.click('#show-guide')
+    page.click('#setup')
     shot('setup')
     page.click('[data-space=logic]')
+    page.click('#back-guide')
+    page.click('#setup')
+    assert page.get_attribute('[data-space=logic]', 'aria-pressed') == 'false'
     page.click('#next')
     page.select_option('#role', label='硕士研究生')
     page.click('[data-area="心理学"]')
@@ -90,7 +122,15 @@ def smoke(playwright, base):
     page.wait_for_selector('.daily')
     assert page.locator('.space-card').count() == 5
     assert '心理学' in page.inner_text('.eyebrow')
+    previous_prefs = page.evaluate('localStorage.getItem("sm.prefs")')
+    page.reload()
+    page.wait_for_selector('.daily')
     route('settings', '#prefs')
+    page.click('a[href="#/guide"]')
+    page.click('#show-guide')
+    page.click('#setup')
+    page.wait_for_selector('#prefs')
+    assert previous_prefs == page.evaluate('localStorage.getItem("sm.prefs")')
     page.click('[data-space=logic]')
     page.click('[data-area="心理学"]')
     page.click('#save-prefs')
@@ -192,6 +232,31 @@ def smoke(playwright, base):
                                ('templates', '.framework'), ('history', '.metrics'), ('library', '#results')]:
             route(path, selector)
             no_overflow()
+    # Skipping the tour is also a valid first run; no settings are required.
+    fresh = browser.new_page(viewport={'width': 360, 'height': 740})
+    fresh.set_default_timeout(6000)
+    fresh.goto(base)
+    fresh.click('#skip')
+    fresh.wait_for_selector('.daily')
+    fresh.reload()
+    fresh.wait_for_selector('.daily')
+    fresh.close()
+    # Block just the main bundle: the intro must still work and explain how to retry.
+    slow = browser.new_page(service_workers='block')
+    slow.set_default_timeout(6000)
+    slow.route('**/assets/main-*.js', lambda route: route.abort())
+    slow.goto(base)
+    slow.click('#show-guide')
+    slow.click('[data-listener=work]')
+    assert '建议' in slow.inner_text('#example')
+    slow.click('#setup')
+    slow.get_by_text('训练内容没能加载', exact=False).wait_for()
+    slow.unroute('**/assets/main-*.js')
+    slow.click('#loading a')
+    slow.click('#skip')
+    slow.wait_for_selector('.daily')
+    slow.close()
+    print('PASS: vision, interactive guide, skip, replay, partial download and retry')
     assert not errors, errors
     browser.close()
     print('PASS: permission refusal fallback, no external requests, layouts 360 to 1280 px')

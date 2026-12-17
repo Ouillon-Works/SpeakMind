@@ -10,9 +10,15 @@
   <title>言知 · SpeakMind</title>
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app">
+    <div id="loading" role="status" style="padding:25vh 1rem;text-align:center;color:#245c50">
+      <p>正在打开言知…</p>
+      <a href="" style="display:inline-block;padding:12px;text-decoration:underline">重新加载</a>
+      <noscript>请在浏览器中启用 JavaScript 后重试。</noscript>
+    </div>
+  </div>
   <dialog id="modal"></dialog>
   <div role="status" id="toast" hidden></div>
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/entry.js"></script>
 </body>
 </html>

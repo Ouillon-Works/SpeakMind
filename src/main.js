@@ -1,4 +1,5 @@
-import './styles/main.css';
+import { brand, read } from './shell.js';
+import { showGuide } from './views/guide.js';
 import { icon as i } from './icons.js';
 import { escapeHtml as h } from './utils/html.js';
 import {
@@ -13,7 +14,6 @@ import {
 import {
   q,
   all,
-  brand,
   links,
   dateText,
   title,
@@ -21,7 +21,6 @@ import {
   saveMark,
   onboarding,
   notify,
-  read,
   write,
   dialog,
 } from './ui.js';
@@ -32,8 +31,7 @@ import { renderCoach } from './views/coach.js';
 import { saveAudio, deleteAudio } from './services/audiodb.js';
 
 const app = q('#app');
-let configured = !!read('prefs', null),
-  prefs = normalize(read('prefs', null));
+let configured, prefs;
 let favorites = read('favorites', []),
   records = read('records', []);
 if (!Array.isArray(favorites)) favorites = [];
@@ -183,7 +181,11 @@ function render() {
   const [page, query] = (location.hash.slice(2) || '').split('?');
   window.scrollTo(0, 0);
   if (!configured) {
-    onboarding(app, prefs, savePrefs);
+    setup(prefs);
+    return;
+  }
+  if (page === 'guide') {
+    showGuide(app, { onSetup: () => go('settings'), onExit: () => go(''), prefs });
     return;
   }
   if (['session', 'review'].includes(page)) {
@@ -240,12 +242,26 @@ function render() {
   const views = { practice, library, templates, history, saved: library, settings };
   (Object.hasOwn(views, page) ? views[page] : home)(q('main'), ctx);
 }
-window.addEventListener('hashchange', render);
+function setup(draft) {
+  onboarding(app, draft, savePrefs, (edited) => {
+    showGuide(app, {
+      startAtExample: true,
+      onSetup: () => setup(edited),
+      onExit: () => savePrefs(normalize()),
+    });
+  });
+}
 // Change the daily card after midnight without disturbing a session or an open dialog.
 function refreshDay() {
   if (!document.hidden && q('.daily') && !q('#modal').open && todayKey !== new Date().toDateString())
     render();
 }
-document.addEventListener('visibilitychange', refreshDay);
-setInterval(refreshDay, 60000);
-render();
+export function mount(saved, skipSetup) {
+  configured = !!saved;
+  prefs = normalize(saved);
+  window.addEventListener('hashchange', render);
+  document.addEventListener('visibilitychange', refreshDay);
+  setInterval(refreshDay, 60000);
+  if (!configured && skipSetup) savePrefs(prefs);
+  else render();
+}

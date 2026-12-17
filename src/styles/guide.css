@@ -1,0 +1,332 @@
+.intro {
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--ink);
+  background: #fcfefc;
+}
+.intro header,
+.intro footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.intro header {
+  padding: clamp(20px, 3.4vh, 40px) 5vw;
+}
+.intro .brand {
+  align-self: center;
+}
+.intro .link {
+  min-height: 44px;
+  color: #376258;
+}
+.intro .btn {
+  min-height: 50px;
+  gap: 16px;
+  font-size: 16px;
+  padding-inline: 24px;
+}
+.intro h1:focus,
+.welcome h1:focus {
+  outline: none;
+}
+.intro .guide-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+}
+.guide-label::before {
+  content: '';
+  width: 30px;
+  height: 2px;
+  background: currentColor;
+}
+.vision {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: white;
+}
+.vision::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: clamp(410px, 59vh, 56vw);
+  background: linear-gradient(to bottom, white, transparent 16%),
+    linear-gradient(100deg, #f6fbf7 8%, #f5faf6f0 30%, transparent 65%),
+    url('/lake.webp') 63% bottom / cover no-repeat;
+}
+.vision-copy {
+  width: min(80%, 1250px);
+  margin: auto;
+  padding: 40px 0 max(116px, 14vh);
+}
+.vision-copy h1 {
+  font-family: 'Songti SC', STSong, 'Noto Serif CJK SC', 'SimSun', serif;
+  font-size: clamp(36px, 4.1vw, 66px);
+  line-height: 1.37;
+  letter-spacing: 0.035em;
+  margin: 24px 0;
+}
+.vision-copy h1 span {
+  color: #076754;
+}
+.vision-copy p:not(.guide-label) {
+  color: #3c5850;
+  max-width: min(27em, 43vw);
+  line-height: 1.95;
+  font-size: clamp(16px, 1.25vw, 19px);
+  text-wrap: pretty;
+}
+.vision-copy p + p {
+  margin-top: 10px;
+}
+.vision-copy .actions {
+  margin-top: 32px;
+  gap: 28px;
+}
+.guide-local {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 17px;
+  color: #4e6b62;
+}
+.walkthrough {
+  background: linear-gradient(165deg, #fff 50%, #eef7f2);
+}
+.guide-content {
+  width: min(88%, 1030px);
+  margin: 0 auto;
+  padding: clamp(15px, 4vh, 60px) 0 44px;
+}
+.guide-content h1 {
+  font-size: clamp(28px, 2.65vw, 38px);
+  margin: 14px 0 32px;
+}
+.guide-columns {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: clamp(36px, 5vw, 82px);
+  align-items: center;
+}
+.guide-example {
+  background: #fff;
+  border: 1px solid #d6e5dd;
+  border-radius: 20px;
+  box-shadow: 0 8px 36px #224e4209;
+  padding: 0 26px 24px;
+}
+.guide-scenario {
+  margin: 0 -26px;
+  padding: 23px 32% 22px 26px;
+  background: #eef8f1 url('./compass.svg') 95% center / 26% auto no-repeat;
+  border-radius: 19px 19px 0 0;
+}
+.guide-scenario h2 span {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+  margin-left: 5px;
+}
+.guide-scenario p,
+.guide-steps p,
+#guide-tip {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #506862;
+  margin-top: 6px;
+}
+.guide-listeners {
+  display: flex;
+  gap: 8px;
+}
+.guide-listeners button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 13px;
+  background: white;
+  border: 1px solid #d5e4de;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.guide-listeners [aria-pressed='true'] {
+  color: var(--accent-deep);
+  font-weight: 600;
+  border-color: var(--accent);
+  background: var(--wash);
+}
+#guide-tip {
+  margin: 18px 0 9px;
+  color: var(--accent-deep);
+  font-size: 14px;
+}
+#example {
+  margin: 0;
+  line-height: 1.9;
+  min-height: 5.7em;
+}
+.guide-steps ol {
+  list-style: none;
+  padding: 0;
+}
+.guide-steps li {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  margin-top: 21px;
+}
+.guide-steps li > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  color: var(--accent);
+  background: #e6f4ed;
+}
+.guide-steps li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 43px;
+  bottom: -16px;
+  left: 18px;
+  border-left: 1px solid #cfe4d9;
+}
+.guide-steps h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.guide-steps h3 small {
+  color: var(--accent);
+  font-size: 14px;
+}
+.guide-steps p {
+  margin-top: 2px;
+}
+.guide-content footer {
+  margin-top: 34px;
+}
+@media (max-width: 1080px) {
+  .guide-listeners button {
+    padding-inline: 8px;
+    flex: auto;
+  }
+  .guide-listeners svg {
+    display: none;
+  }
+  .vision-copy {
+    width: 87%;
+  }
+}
+@media (max-width: 880px) {
+  .guide-content {
+    max-width: 570px;
+  }
+  .guide-columns {
+    grid-template-columns: 1fr;
+  }
+  .vision-copy {
+    padding: 46px 0 clamp(250px, 36vh, 505px);
+  }
+  .vision-copy p:not(.guide-label) {
+    max-width: 27em;
+  }
+  .vision::before {
+    height: clamp(275px, 38vh, 540px);
+    background: linear-gradient(white, transparent 20%), url('/lake.webp') 84% bottom / cover no-repeat;
+  }
+}
+@media (max-width: 600px) {
+  .intro header {
+    padding: 14px 5%;
+  }
+  .intro .link {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .intro .btn {
+    font-size: 15px;
+    padding-inline: 16px;
+    gap: 9px;
+    min-height: 47px;
+  }
+  .intro .guide-label {
+    font-size: 13px;
+    gap: 9px;
+  }
+  .vision-copy {
+    padding: clamp(24px, 4vh, 55px) 0 clamp(188px, 31vh, 324px);
+    width: 88%;
+  }
+  .vision-copy h1 {
+    font-size: min(7.65vw, 39px);
+    letter-spacing: 0.005em;
+    margin: 19px 0;
+  }
+  .vision-copy .actions {
+    margin-top: 24px;
+    gap: 18px;
+  }
+  .guide-local {
+    font-size: 12px;
+    margin-top: 14px;
+  }
+  .vision::before {
+    height: clamp(205px, 33vh, 347px);
+    background-position: 80% bottom;
+  }
+  .guide-content {
+    width: 90%;
+    padding-top: 22px;
+  }
+  .guide-content h1 {
+    font-size: clamp(21px, 6.5vw, 30px);
+    margin: 10px 0 24px;
+  }
+  .guide-example {
+    padding: 0 17px 18px;
+  }
+  .guide-scenario {
+    padding: 18px 17px;
+    margin-inline: -17px;
+    background-size: 68px auto;
+    background-position: right 14px top 10px;
+  }
+  .guide-scenario h2 {
+    font-size: 19px;
+    margin: 0 58px 14px 0;
+  }
+  .guide-listeners button {
+    font-size: 14px;
+    padding-inline: 5px;
+  }
+  .guide-steps {
+    padding: 0 6px;
+  }
+  .guide-content footer {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 365px) {
+  .intro .brand span {
+    display: none;
+  }
+  .intro .btn {
+    padding-inline: 12px;
+  }
+  .guide-scenario h2 span {
+    font-size: 13px;
+  }
+}

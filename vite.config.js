@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => ({
       : [
           VitePWA({
             registerType: 'prompt',
-            injectRegister: 'script',
+            injectRegister: 'script-defer',
             manifest: {
               lang: 'zh-CN',
               name: '言知 · SpeakMind',

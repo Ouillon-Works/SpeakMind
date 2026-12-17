@@ -20,7 +20,7 @@ import {
 } from '../ui.js';
 export function settings(root, { prefs: p, savePrefs, ai, setAI }) {
   root.innerHTML =
-    title('偏好设置') +
+    title('偏好设置', `<a class="link" href="#/guide">${i('help', 17)} 理念与使用引导</a>`) +
     `<form id="prefs" class="stack">
     <section><h2>首页训练空间</h2>${grid(p, true)}</section>
     <section class="panel">${personal(p)}</section>

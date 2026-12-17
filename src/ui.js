@@ -1,9 +1,9 @@
+import { brand } from './shell.js';
 import { icon as i } from './icons.js';
 import { escapeHtml as h } from './utils/html.js';
 import { areas, spaces, roles, goals, languages, spaceInfo, normalize } from './practice.js';
 export const q = (sel, root = document) => root.querySelector(sel);
 export const all = (sel, root = document) => [...root.querySelectorAll(sel)];
-export const brand = `<a href="#/" class="brand"><img width="42" height="42" src="./icons/icon-192.png" alt=""><strong>言知</strong><span>SpeakMind</span></a>`;
 export const option = (key, label, active) =>
   `<option value="${h(key)}" ${active ? 'selected' : ''}>${h(label)}</option>`;
 export const options = (items, value) =>
@@ -40,13 +40,6 @@ export function notify(text) {
   t.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => (t.hidden = true), 3200);
-}
-export function read(key, fallback) {
-  try {
-    return JSON.parse(localStorage.getItem('sm.' + key)) ?? fallback;
-  } catch {
-    return fallback;
-  }
 }
 export function write(key, value) {
   try {
@@ -103,7 +96,7 @@ export function getPersonal(root) {
     lang: q('#lang', root).value,
   };
 }
-export function onboarding(app, p, done) {
+export function onboarding(app, p, done, back) {
   let stage = 1,
     draft = p;
   function draw() {
@@ -112,13 +105,15 @@ export function onboarding(app, p, done) {
       <h1>${stage === 1 ? '你想在哪些场合说得更好？' : '想从哪些知识开始？'}</h1>
       <p class="sub">${stage === 1 ? '选择常用的训练空间，可多选，之后随时能改。' : '选好兴趣和目标，我们会据此推荐题目和表达任务。'}</p>
       ${stage === 1 ? grid(draft, true) : personal(draft)}
-      <footer>${stage === 2 ? `<button class="link" id="prev">${i('back', 17)} 上一步</button>` : `<span>${i('lock', 15)} 无需登录，偏好只保存在本机</span>`}
+      <footer>${stage === 2 ? `<button class="link" id="prev">${i('back', 17)} 上一步</button>` : `<button class="link" id="back-guide">${i('back', 17)} 使用引导</button>`}
       <button class="btn" id="next">${stage === 1 ? '下一步' : '进入言知'} ${i('next', 18)}</button></footer></main></div>`;
     toggleGroup(app, '[data-space]', true);
     toggleGroup(app, '[data-area]');
     toggleGroup(app, '[data-goal]', true);
     q('#skip').onclick = () => done(normalize());
-    if (stage === 2)
+    if (stage === 1)
+      q('#back-guide').onclick = () => back({ ...draft, spaces: selected(app, 'space') });
+    else
       q('#prev').onclick = () => {
         draft = { ...draft, ...getPersonal(app) };
         stage = 1;
@@ -131,6 +126,8 @@ export function onboarding(app, p, done) {
         draw();
       } else done(normalize({ ...draft, ...getPersonal(app) }));
     };
+    q('h1', app).tabIndex = -1;
+    q('h1', app).focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
   draw();
